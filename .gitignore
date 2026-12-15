@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.local.md
+.env
+.env.*
+node_modules/

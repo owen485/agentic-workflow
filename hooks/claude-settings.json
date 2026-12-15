@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "~/agentic-workflow/hooks/guard-main.sh" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node ~/agentic-workflow/hooks/prompt-rules.mjs" } ] }
+    ]
+  }
+}

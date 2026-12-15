@@ -1,0 +1,32 @@
+# Paste the parts you want into ~/.codex/config.toml.
+# Keys are read from your environment: put them in your shell profile, never in this file.
+
+[features]
+hooks = true
+
+[mcp_servers.exa]
+url = "https://mcp.exa.ai/mcp"   # signs in with OAuth on first use
+
+[mcp_servers.firecrawl]
+command = "npx"
+args = ["-y", "firecrawl-mcp"]
+env_vars = ["FIRECRAWL_API_KEY"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--headless"]
+
+[mcp_servers.fusion]
+url = "http://127.0.0.1:27182/mcp"
+
+[mcp_servers.kicad]
+command = "/path/to/kicad-mcp-server/.venv/bin/python"
+args = ["-m", "kicad_mcp_server"]
+
+[mcp_servers.obsidian]
+command = "npx"
+args = ["-y", "@bitbonsai/mcpvault@latest", "/path/to/your/vault"]
+
+[mcp_servers.codegraph]
+command = "codegraph"
+args = ["serve", "--mcp"]

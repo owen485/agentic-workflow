@@ -1,0 +1,71 @@
+[
+ {
+  "id": "cad",
+  "match": [
+   "\\bcad\\b",
+   "fusion ?360",
+   "freecad",
+   "kicad",
+   "\\bpcb\\b",
+   "schematic",
+   "firmware",
+   "\\bstep file\\b",
+   "\\bgerber\\b",
+   "tolerance",
+   "\\bstl\\b"
+  ],
+  "text": "Hardware/CAD/EDA/firmware work: read ~/agentic-workflow/docs/ENGINEERING.md first (verified toolchain and gotchas; never re-install or assume a tool is missing). CAD goes to the cad-engineer agent."
+ },
+ {
+  "id": "ui",
+  "match": [
+   "\\bui\\b",
+   "\\bux\\b",
+   "landing page",
+   "\\bfrontend\\b",
+   "\\bcss\\b",
+   "tailwind",
+   "\\bcomponent\\b",
+   "redesign",
+   "dashboard",
+   "website"
+  ],
+  "text": "UI work: read ~/agentic-workflow/docs/ANTI-SLOP.md first and check screenshots against it before calling the UI done."
+ },
+ {
+  "id": "essay",
+  "match": [
+   "\\bessay\\b",
+   "\\bblog post\\b",
+   "\\barticle\\b",
+   "personal statement",
+   "\\bdraft (a|the|my)\\b",
+   "write (a|an|the) (story|letter|piece)"
+  ],
+  "text": "Long-form prose: read ~/agentic-workflow/docs/STYLE_GUIDE.md first and run its final check before handing a draft over."
+ },
+ {
+  "id": "deploy",
+  "match": [
+   "\\bdeploy",
+   "go live",
+   "\\blaunch\\b",
+   "\\bship it\\b",
+   "\\bfirebase hosting\\b",
+   "\\bwebcheck\\b"
+  ],
+  "text": "Deploy/launch: use the full web-deploy skill, never a bare deploy. Last gate before prod is web-deploy-check (npm run webcheck). Outside bypassPermissions mode only the user deploys to production; in bypass mode, deploy once verified."
+ },
+ {
+  "id": "vault",
+  "match": [
+   "\\bobsidian\\b",
+   "\\bvault\\b",
+   "\\bresearch\\b",
+   "\\bremember\\b",
+   "\\bnotes?\\b",
+   "\\bdecision"
+  ],
+  "text": "Notes vault: if the user keeps one (set its path in AGENTS.override.md or CLAUDE.local.md), search it first; save research briefs, decisions and project state back to it with frontmatter source and date."
+ }
+]

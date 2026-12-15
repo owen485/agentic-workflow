@@ -1,0 +1,23 @@
+[
+  {
+    "origin": [
+      "https://REPLACE-ME.ca",
+      "https://www.REPLACE-ME.ca",
+      "https://PROJECT.web.app",
+      "https://PROJECT.firebaseapp.com",
+      "https://PROJECT--preview-XXXXXXXX.web.app",
+      "http://localhost:3000",
+      "http://127.0.0.1:3000"
+    ],
+    "method": ["GET", "HEAD", "PUT", "POST", "DELETE", "OPTIONS"],
+    "responseHeader": [
+      "Content-Type",
+      "Content-Length",
+      "Content-Range",
+      "Range",
+      "x-goog-resumable",
+      "Authorization"
+    ],
+    "maxAgeSeconds": 3600
+  }
+]

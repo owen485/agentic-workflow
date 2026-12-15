@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "GUARD_DECISION=deny ~/agentic-workflow/hooks/guard-main.sh", "statusMessage": "Checking for main or production" } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node ~/agentic-workflow/hooks/prompt-rules.mjs" } ] }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+#!/bin/zsh
+# reel-view: download an Instagram reel (or any yt-dlp URL), pull frames and a transcript
+# so Claude can "watch" it. Output dir holds video.mp4, frame_*.jpg, transcript.txt, info.json.
+# Usage: reel-view <url> [seconds-between-frames=2] [--cookies]
+#   --cookies  use your Chrome Instagram login (needed for private / login-walled reels)
+set -e
+setopt null_glob
+url=$1; step=${2:-2}
+[[ -z $url ]] && { echo "usage: reel-view <url> [step] [--cookies]"; exit 1; }
+id=$(echo "$url" | sed -E 's#.*/(reel|reels|p|tv)/([^/?]+).*#\2#')
+out=${REEL_DIR:-$HOME/.cache/reel-view}/$id
+mkdir -p "$out"
+cookie=(); [[ "$*" == *--cookies* ]] && cookie=(--cookies-from-browser chrome)
+yt-dlp -q "${cookie[@]}" -f 'b[ext=mp4]/b' -o "$out/video.%(ext)s" --write-info-json --no-playlist "$url"
+mv -f "$out"/video.info.json "$out/info.json" 2>/dev/null || true
+vid=$(ls "$out"/video.* | head -1)
+rm -f "$out"/frame_*.jpg
+ffmpeg -loglevel error -i "$vid" -vf "fps=1/$step,scale=540:-1" "$out/frame_%03d.jpg"
+ffmpeg -loglevel error -y -i "$vid" -ar 16000 -ac 1 "$out/audio.wav" \
+  && whisper-cli -m "$HOME/.local/share/whisper/ggml-base.en.bin" -f "$out/audio.wav" -nt -np -t 4 > "$out/transcript.txt" 2>/dev/null \
+  || echo "(no audio)" > "$out/transcript.txt"
+rm -f "$out/audio.wav"
+echo "$out"
+ls "$out"
